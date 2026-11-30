@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSystem | نظام إدارة الطلاب</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="#">
+            <span class="brand-mark">E</span>
+            <span>
+                <strong>EduSystem</strong>
+                <small>إدارة نتائج الطلاب</small>
+            </span>
+        </a>
+
+        <div class="side-label">القائمة الرئيسية</div>
+        <a class="nav-link active" href="#overview">▦ لوحة التحكم</a>
+        <a class="nav-link" href="#add-student">＋ إضافة طالب</a>
+        <a class="nav-link" href="#students">♙ سجل الطلاب</a>
+        <a class="nav-link" href="#mercy">✦ لجنة الرأفة</a>
+
+        <div class="sidebar-note">
+            <strong>إدارة أسهل، نتائج أوضح</strong>
+            <p>تابع أداء الطلاب واحسب النتائج والنسب المئوية في مكان واحد.</p>
+        </div>
+
+        <div class="side-footer">EDUSYSTEM • 2026</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">نظام إدارة وتحليل النتائج</p>
+                <h1>لوحة التحكم</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="live-dot">النظام يعمل</span>
+                <div class="profile">
+                    <span class="profile-avatar">TA</span>
+                    <span>
+                        <b>مدير النظام</b>
+                        <small>مسؤول</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-panel" id="overview">
+            <div class="welcome-copy">
+                <span class="welcome-tag">مرحباً بك في EduSystem</span>
+
+                <h2>كل نتائج طلابك،<br><em>في نظرة واحدة.</em></h2>
+
+                <p>
+                    أضف الطلاب، تابع درجاتهم، واعرف حالة النجاح
+                    والنسبة المئوية تلقائياً.
+                </p>
+
+                <a href="#add-student" class="primary-link">
+                    ＋ إضافة طالب جديد
+                </a>
+            </div>
+
+            <div class="welcome-art">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
+
+                <div class="art-card">
+                    <span>معدل الأداء</span>
+                    <strong>85%</strong>
+                    <div class="art-bars">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <small>تحليل نتائج الطلاب</small>
+                </div>
+
+                <div class="floating-star">✦</div>
+                <div class="floating-cap">🎓</div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">♙</div>
+                <span>إجمالي الطلاب</span>
+                <strong id="totalStudents">0</strong>
+                <small>كل الطلاب المسجلين</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <span>الطلاب الناجحون</span>
+                <strong id="passedStudents">0</strong>
+                <small>حققوا شروط النجاح</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">!</div>
+                <span>يحتاجون مراجعة</span>
+                <strong id="failedStudents">0</strong>
+                <small>أقل من حد النجاح</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon blue">✦</div>
+                <span>لجنة الرأفة</span>
+                <strong id="mercyStudentsCount">0</strong>
+                <small>متوسط من 40 إلى أقل من 50</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">٪</div>
+                <span>متوسط المتعثرين</span>
+                <strong id="strugglingAverage">0%</strong>
+                <small>متوسط درجات الطلاب المتعثرين</small>
+            </article>
+
+        </section>
+
+        <section class="content-grid">
+
+            <!-- Add Student -->
+            <section class="panel add-panel" id="add-student">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">تسجيل جديد</span>
+                        <h2>إضافة طالب</h2>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <p class="section-description">
+                    أدخل بيانات الطالب ودرجاته، وسيحسب النظام النتيجة تلقائياً.
+                </p>
+
+                <form id="studentForm">
+
+                    <label for="studentName">اسم الطالب</label>
+                    <input id="studentName" type="text"
+                        placeholder="اسم الطالب" maxlength="60" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="grade1">المادة الأولى / 100</label>
+                            <input id="grade1" type="number"
+                                min="0" max="100" step="0.01"
+                                placeholder="0 - 100" required>
+                        </div>
+
+                        <div>
+                            <label for="grade2">المادة الثانية / 100</label>
+                            <input id="grade2" type="number"
+                                min="0" max="100" step="0.01"
+                                placeholder="0 - 100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="grade3">المادة الثالثة / 100</label>
+                            <input id="grade3" type="number"
+                                min="0" max="100" step="0.01"
+                                placeholder="0 - 100" required>
+                        </div>
+
+                        <div>
+                            <label for="attendance">نسبة الحضور %</label>
+                            <input id="attendance" type="number"
+                                min="0" max="100" step="0.01"
+                                placeholder="0 - 100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-hint">
+                        شرط النجاح: متوسط 50% على الأقل وحضور 75% على الأقل.
+                    </div>
+
+                    <button class="submit-btn" type="submit">
+                        حفظ بيانات الطالب ←
+                    </button>
+
+                    <p id="formMessage" class="form-message"></p>
+
+                </form>
+            </section>
+
+            <!-- Grades -->
+            <section class="panel grading-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">دليل التقييم</span>
+                        <h2>نظام التقديرات</h2>
+                    </div>
+                    <span class="heading-icon">⌁</span>
+                </div>
+
+                <p class="section-description">
+                    يتم تحديد التقدير حسب متوسط درجات المواد الثلاث.
+                </p>
+
+                <div class="grade-list">
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-a">A</b>
+                        <span>ممتاز</span>
+                        <strong>90 – 100%</strong>
+                    </div>
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-b">B</b>
+                        <span>جيد جداً</span>
+                        <strong>80 – أقل من 90%</strong>
+                    </div>
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-c">C</b>
+                        <span>جيد</span>
+                        <strong>70 – أقل من 80%</strong>
+                    </div>
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-d">D</b>
+                        <span>مقبول</span>
+                        <strong>60 – أقل من 70%</strong>
+                    </div>
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-e">E</b>
+                        <span>ضعيف</span>
+                        <strong>50 – أقل من 60%</strong>
+                    </div>
+
+                    <div class="grade-row">
+                        <b class="grade-chip grade-f">F</b>
+                        <span>راسب</span>
+                        <strong>أقل من 50%</strong>
+                    </div>
+
+                </div>
+
+                <div class="grading-foot">
+                    النسبة المئوية = مجموع الدرجات ÷ 300 × 100
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- Students -->
+        <section class="panel students-panel" id="students">
+
+            <div class="section-heading section-heading-wrap">
+
+                <div>
+                    <span class="section-kicker">قاعدة البيانات</span>
+                    <h2>سجل الطلاب</h2>
+                    <p class="section-description">
+                        جميع الطلاب المسجلين ونتائجهم التفصيلية.
+                    </p>
+                </div>
+
+                <div class="table-actions">
+
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">
+                            كل الطلاب
+                        </button>
+
+                        <button class="filter-btn" data-filter="struggling">
+                            المتعثرون
+                        </button>
+                    </div>
+
+                    <button id="exportBtn" class="export-btn" type="button">
+                        ↓ تصدير Excel
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="studentsContainer" class="students-grid"></div>
+
+            <div id="emptyStudents" class="empty-state" hidden>
+                لا يوجد طلاب في هذا التصنيف حالياً.
+            </div>
+
+        </section>
+
+        <!-- Mercy -->
+        <section class="panel mercy-panel" id="mercy">
+
+            <div class="section-heading section-heading-wrap">
+
+                <div>
+                    <span class="section-kicker">فرصة إضافية</span>
+                    <h2>لجنة الرأفة</h2>
+
+                    <p class="section-description">
+                        الطلاب الذين يتراوح متوسطهم من 40 إلى أقل من 50،
+                        مع إضافة 5 درجات للمتوسط لأغراض المراجعة.
+                    </p>
+                </div>
+
+                <div class="mercy-average">
+                    <span>متوسط الرأفة</span>
+                    <strong id="mercyAverage">0%</strong>
+                </div>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم الجلوس</th>
+                            <th>اسم الطالب</th>
+                            <th>المجموع</th>
+                            <th>المتوسط</th>
+                            <th>النسبة قبل الرأفة</th>
+                            <th>النسبة بعد الرأفة</th>
+                            <th>النتيجة بعد الرأفة</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mercyTableBody"></tbody>
+                </table>
+
+            </div>
+
+            <div id="emptyMercy" class="empty-state">
+                لا يوجد طلاب ضمن لجنة الرأفة حالياً.
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>EduSystem</span>
+            نظام إدارة وتحليل نتائج الطلاب
+            <span>•</span>
+            البيانات محفوظة على هذا الجهاز
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
